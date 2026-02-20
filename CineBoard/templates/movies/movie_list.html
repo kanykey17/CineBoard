@@ -1,0 +1,15 @@
+<h1>Список фильмов</h1>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Поиск">
+    <button>Найти</button>
+</form>
+
+<a href="{% url 'movie_add' %}">Добавить фильм</a>
+
+{% for movie in movies %}
+    <h3>{{ movie.title }} ({{ movie.rating }})</h3>
+    <a href="{% url 'movie_detail' movie.pk %}">Подробнее</a>
+    <a href="{% url 'movie_edit' movie.pk %}">Изменить</a>
+    <a href="{% url 'movie_delete' movie.pk %}">Удалить</a>
+{% endfor %}

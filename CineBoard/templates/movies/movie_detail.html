@@ -1,0 +1,15 @@
+<h2>{{ object.title }}</h2>
+<p>{{ object.description }}</p>
+
+<h3>Комментарии:</h3>
+{% for comment in object.comments.all %}
+    <p>{{ comment.author }}: {{ comment.text }}</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'comment_add' object.pk %}">
+    {% csrf_token %}
+    <textarea name="text"></textarea>
+    <button>Отправить</button>
+</form>
+{% endif %}
